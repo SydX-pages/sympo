@@ -32,3 +32,7 @@ npm run build
 ```
 
 在根目录下产生dist，可将其部署到生产环境
+
+# 我的个人网站
+
+访问 [BlueBits](https://sydx.dpdns.org) 查看该项目的运行实例
