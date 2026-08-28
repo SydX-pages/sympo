@@ -1,0 +1,19 @@
+---
+import "../styles/posts.css";
+import TagBar from "./TagBar.astro";
+const { post } = Astro.props;
+---
+
+<div id="post-card">
+  <time id="post-date">{post.data.date.toLocaleDateString("zh-CN")}</time>
+
+  <div id="post-main">
+    <h3 id="post-title">
+      <a href={`/posts/${post.data.title}`}>{post.data.title}</a>
+    </h3>
+    <p id="post-desc">—— {post.data.description}</p>
+    <div id="post-info-bar">
+      <TagBar tags={post.data.tags.slice(0, 3)} />
+    </div>
+  </div>
+</div>

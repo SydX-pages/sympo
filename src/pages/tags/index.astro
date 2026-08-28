@@ -1,0 +1,158 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+const allPosts = await getCollection("blog");
+const tags = [...new Set(allPosts.map((post: any) => post.data.tags).flat())];
+
+const tagsMap = new Map();
+
+tags.forEach((tag) => {
+  let cnt = 0;
+  allPosts.forEach((post) => {
+    if (post.data.tags.includes(tag)) cnt++;
+  });
+  tagsMap.set(tag, cnt);
+});
+
+const values = [...new Set(tagsMap.values())];
+
+const maxCnt = Math.max(...values);
+const minCnt = Math.min(...values);
+
+const maxSize = 50;
+const minSize = 24;
+
+const tagsFont: Record<string, number> = {};
+if (maxCnt === minCnt || maxCnt === 0) {
+  tags.forEach((tag) => {
+    tagsFont[tag] = Math.floor((maxSize + minSize) / 2);
+  });
+} else {
+  tags.forEach((tag) => {
+    tagsFont[tag] = Math.floor(
+      ((tagsMap.get(tag) - minCnt) / (maxCnt - minCnt)) * (maxSize - minSize) +
+        minSize,
+    );
+  });
+}
+
+const palette = [
+  "#7f8c8d",
+  "#a0764a",
+  "#6e8b5a",
+  "#7a6e8e",
+  "#8e6e5a",
+  "#5a7e8e",
+];
+---
+
+<Base pageTitle="标签云">
+  <div class="tags-cloud">
+    <div class="tags-inner">
+      {
+        tags.map((tag, i) => (
+          <a
+            id={`${tag}`}
+            href={`/tags/${tag}`}
+            style={`--size: ${tagsFont[tag]}px; color: ${palette[i % palette.length]};font-size:calc(var(--size))`}
+          >
+            {tag}
+          </a>
+        ))
+      }
+    </div>
+    <div class="tags-info">
+      <p class="fixed-info" id="text">我在此分享过的</p>
+      {
+        tags.map((tag) => (
+          <div class="fixed-info" id={`${tag}-info`}>
+            <p>{tagsMap.get(tag)}篇，点击查看文章列表</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</Base>
+
+<style>
+  .tags-cloud {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+    margin-bottom: 20vh;
+    padding-left: 30vw;
+  }
+  .tags-inner {
+    border-right: 1px solid var(--color-lighter);
+    flex: 2;
+  }
+  .tags-info {
+    margin-left: 20px;
+    color: var(--color-lighter);
+    position: relative;
+    flex: 3;
+    margin-bottom: 10%;
+  }
+  .tags-inner a {
+    display: inline-block;
+    margin: 5px;
+    transition: all 0.3s ease;
+  }
+  .tags-inner a:hover {
+    transform: scale(1.5);
+  }
+  .fixed-info {
+    font-size: 24px;
+    opacity: 0;
+    position: absolute;
+    top: 20%;
+    transition: all 0.5s ease;
+  }
+  .fixed-info.show {
+    opacity: 1;
+  }
+  .fixed-info#text {
+    opacity: 1;
+  }
+  .fixed-info#text.hidden {
+    opacity: 0;
+  }
+
+  @media screen and (max-width: 450px) {
+    .tags-cloud {
+      padding: 0 10%;
+    }
+    .tags-inner {
+      border-right: none;
+    }
+    .tags-inner::after,
+    .tags-inner::before {
+      text-align: center;
+      content: "点击词云查看文章列表";
+      display: block;
+      margin: 40px 0;
+      color: var(--color-lighter);
+    }
+    .tags-inner a {
+      font-size: calc(var(--size) * 0.8) !important;
+    }
+    .tags-info {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const tags = document.querySelectorAll(".tags-inner a");
+  tags.forEach((tag) => {
+    tag.addEventListener("mouseenter", () => {
+      document.getElementById(`${tag.id}-info`)?.classList.add("show");
+      document.getElementById("text")?.classList.add("hidden");
+    });
+    tag.addEventListener("mouseleave", () => {
+      document.getElementById(`${tag.id}-info`)?.classList.remove("show");
+      document.getElementById("text")?.classList.remove("hidden");
+    });
+  });
+</script>

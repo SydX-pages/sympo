@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import LinksBar from "../components/LinksBar.astro";
+import "../styles/post-cards.css";
+import PostCards from "../components/PostCards.astro";
+
+const allPosts = (await getCollection("blog")).sort(
+  (a, b) => b.data.date.getFullYear() - a.data.date.getFullYear(),
+);
+---
+
+<Base pageTitle="首页">
+  <div class="home-main">
+    <div class="intro-card">
+      <div class="intro-container">
+        <h1>BlueBits</h1>
+        <img src="/avatar.png" alt="avator" />
+        <p id="greeting">
+          欢迎！这里是sydx，学生、业余开发者，的个人空间。我会在此分享我的学习与折腾，记录有趣的事情。
+        </p>
+        <LinksBar />
+      </div>
+    </div>
+    <PostCards
+      allPosts={allPosts}
+      title="最新文章"
+      more="更多"
+      titleId="home-cards"
+    />
+  </div>
+</Base>

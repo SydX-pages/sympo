@@ -1,0 +1,16 @@
+---
+import Article from "../layouts/Article.astro";
+import { getEntry, render } from "astro:content";
+import "../styles/github-markdown.css";
+
+const about = await getEntry("about", "about");
+const { Content, headings } = await render(about);
+---
+
+<Article
+  tags={about.data.tags}
+  date={about.data.date}
+  pageTitle="关于我"
+  Content={Content}
+  headings={headings}
+/>

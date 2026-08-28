@@ -1,0 +1,188 @@
+<div class="header">
+  <a id="theme-btn"> </a>
+  <ul class="nav spread">
+    <li><a href="/" id="home">首页</a></li>
+    <li><a href="/about" id="about">关于</a></li>
+    <li><a href="/posts" id="posts">文章</a></li>
+    <li><a href="/tags" id="tags">标签</a></li>
+  </ul>
+  <div class="nav-btn">
+    <svg
+      t="1787841794068"
+      class="icon"
+      viewBox="0 0 1024 1024"
+      version="1.1"
+      xmlns="http://www.w3.org/2000/svg"
+      p-id="4250"
+      width="30"
+      height="30"
+      ><path
+        d="M814.592 348.2112l-261.7344 346.624a51.2 51.2 0 0 1-81.7152 0L209.408 348.2624A25.6 25.6 0 0 1 229.8368 307.2H794.112a25.6 25.6 0 0 1 20.48 41.0112z"
+        fill="#5A5A68"
+        p-id="4251"></path></svg
+    >
+  </div>
+</div>
+
+<style>
+  #theme-btn {
+    position: fixed;
+    top: 2%;
+    left: 2%;
+    border: none;
+    background-color: #00000000;
+    cursor: pointer;
+    padding: 10px;
+    transition: all 0.3s ease;
+  }
+  #theme-btn::before {
+    content: "";
+    font-size: 24px;
+  }
+  :global(.dark) #theme-btn::before {
+    content: "";
+    font-size: 24px;
+  }
+  .header {
+    background-color: var(--color-bg);
+    text-align: center;
+    position: sticky;
+    top: 0;
+    padding: 5px;
+    transition:
+      opacity 0.5s ease,
+      transform 0.5s ease;
+    z-index: 10;
+  }
+  .header.hidden {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+
+  .nav {
+    display: inline-block;
+    list-style-type: none;
+    margin: 10px;
+    margin-bottom: 0;
+    padding: 0 5px 1px;
+    border-bottom: 1px var(--color-light) solid;
+    border-radius: 5px;
+  }
+  .nav li {
+    display: inline;
+  }
+  .header a {
+    min-width: 60px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin: 5px;
+    color: var(--color-text);
+    transition: all 0.1s ease;
+    display: inline-block;
+  }
+  .header a:hover {
+    transform: scale(1.05);
+  }
+  .header a.active:hover {
+    transform: scale(1);
+  }
+  .header .active {
+    background-color: var(--color-first);
+  }
+  .active#home::before,
+  #home:hover::before {
+    content: "";
+  }
+  .active#posts::before,
+  #posts:hover::before {
+    content: "";
+  }
+  .active#about::before,
+  #about:hover::before {
+    content: "";
+  }
+  .active#tags::before,
+  #tags:hover::before {
+    content: "";
+  }
+
+  .nav-btn {
+    display: none;
+  }
+  @media screen and (max-width: 400px) {
+    .header {
+      background-color: #00000000;
+      height: 20px;
+    }
+    .header.hidden {
+      opacity: 100%;
+      transform: translateY(0);
+    }
+    .nav {
+      background-color: var(--color-bg);
+      display: flex;
+      flex-direction: column;
+      transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+    }
+    .nav.spread {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+    .nav-btn {
+      display: inline;
+      position: absolute;
+      top: 0;
+      left: 46%;
+      transition: transform 0.5s ease;
+    }
+    .nav-btn.spread {
+      transform: translateY(185px) rotate(180deg);
+    }
+  }
+</style>
+
+<script>
+  // 导航强调
+  const path = location.pathname;
+  const pathArr = path.split("/");
+  const loc = pathArr[1] === "" ? "home" : pathArr[1];
+
+  const links = document.querySelectorAll(".nav a");
+  links.forEach((link) => {
+    if (link.id === loc) {
+      link.classList.add("active");
+    } else {
+      link.classList.remove("active");
+    }
+  });
+
+  // header自动隐藏
+  const header = document.querySelector(".header");
+  let lastY = 0;
+
+  window.addEventListener("scroll", () => {
+    const curY = window.scrollY;
+    if (curY > lastY && curY > 200) {
+      header?.classList.add("hidden");
+    } else {
+      header?.classList.remove("hidden");
+    }
+    lastY = curY;
+  });
+
+  document.addEventListener("mousemove", (e) => {
+    if (e.clientY < 200) {
+      header?.classList.remove("hidden");
+    }
+  });
+
+  // 自动隐藏小屏幕适配
+  const btn = document.querySelector(".nav-btn");
+  const nav = document.querySelector(".nav");
+  btn?.addEventListener("click", () => {
+    nav?.classList.toggle("spread");
+    btn.classList.toggle("spread");
+  });
+</script>

@@ -1,0 +1,101 @@
+/*基础设置*/
+@font-face {
+  font-family: "NerdSymbols";
+  src: url("/SymbolsNerdFontMono-Regular.ttf");
+}
+@font-face {
+  font-family: "JetBriansMono";
+  src: url("/JetBrainsMonoNLNerdFont-Regular.ttf");
+}
+:root {
+  --color-bg: #fefefa;
+  --color-text: #1d1d1f;
+  --color-first: #e8e8e8;
+  --color-second: #6e6e73;
+  --color-light: #b1b1b6;
+  --color-box-bg: #f5f5f7;
+  --color-lighter: #86868b;
+  --color-code-bg: #f5f5f7;
+  --color-copy-btn: #e8e8e8;
+  --color-copy-btn-alt: #dcdcdc;
+}
+html.dark {
+  --color-bg: #1d1d1f;
+  --color-text: #eaeaea;
+  --color-first: #333336;
+  --color-second: #909090;
+  --color-light: #6f6f6f;
+  --color-box-bg: #26262a;
+  --color-lighter: #767676;
+  --color-code-bg: #141416;
+  --color-copy-btn: #2a2a2c;
+  --color-copy-btn-alt: #3d3d3f;
+}
+*::before,
+*::after {
+  font-family: "NerdSymbols";
+  letter-spacing: 8px;
+}
+body {
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+a {
+  text-decoration: none;
+}
+
+/*markdown渲染补充*/
+.markdown-body img {
+  height: auto;
+}
+
+.markdown-body code span {
+  display: inline-block;
+  font-family: "JetBriansMono";
+  margin: 1.5px 0;
+}
+
+.markdown-body code {
+  counter-reset: line;
+}
+.markdown-body .line {
+  counter-increment: line;
+}
+.markdown-body .line::before {
+  content: counter(line);
+  margin-right: 15px;
+  opacity: 0.5;
+  letter-spacing: 0;
+}
+
+.markdown-body pre::before {
+  content: attr(data-language);
+  display: block;
+  letter-spacing: 0;
+  margin-bottom: 10px;
+  opacity: 0.8;
+}
+
+.markdown-body pre {
+  position: relative;
+  background-color: var(--color-code-bg) !important;
+}
+.copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: none;
+  background-color: var(--color-copy-btn);
+  border-radius: 10px;
+  padding: 8px;
+  transition: all 0.5s ease;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background-color: var(--color-copy-btn-alt);
+}
+.copy-btn:active {
+  transform: scale(0.9);
+}

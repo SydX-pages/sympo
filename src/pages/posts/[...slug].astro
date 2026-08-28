@@ -1,0 +1,24 @@
+---
+import Article from "../../layouts/Article.astro";
+import { getCollection, render } from "astro:content";
+import "../../styles/github-markdown.css";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post: any) => ({
+    params: { slug: post.data.title },
+    props: { post },
+  }));
+}
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+---
+
+<Article
+  desc={post.data.description}
+  tags={post.data.tags}
+  date={post.data.date}
+  pageTitle={post.data.title}
+  Content={Content}
+  headings={headings}
+/>

@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import PostCards from "../../components/PostCards.astro";
+import "../../styles/post-cards.css";
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection("blog");
+  const tags = [...new Set(allPosts.map((post: any) => post.data.tags).flat())];
+
+  return tags.map((tag: any) => {
+    const filteredPosts = allPosts.filter((post: any) =>
+      post.data.tags.includes(tag),
+    );
+    return {
+      params: { tag },
+      props: { posts: filteredPosts },
+    };
+  });
+}
+
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+---
+
+<Base pageTitle={`「${tag}」`}>
+  <div class="home-main tags-main">
+    <PostCards
+      allPosts={posts}
+      title={tag}
+      more="全部文章"
+      titleId="tags-cards"
+    />
+  </div>
+</Base>

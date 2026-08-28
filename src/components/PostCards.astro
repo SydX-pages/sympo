@@ -1,0 +1,12 @@
+---
+const { allPosts, title, more, titleId } = Astro.props;
+import Post from "./Post.astro";
+---
+
+<div class="post-card">
+  <div class="post-container">
+    <h2 id={titleId}>{title}</h2>
+    {allPosts.slice(0, 5).map((post: any) => <Post post={post} />)}
+    <a href="/posts" id="more-posts">查看{more}</a>
+  </div>
+</div>

@@ -1,0 +1,120 @@
+/* components/Post.astro  */
+#post-card {
+  display: flex;
+  flex-direction: column;
+}
+
+#post-main {
+  margin: 10px;
+  margin-left: 40px;
+  padding-left: 50px;
+  border-left: 1px solid var(--color-lighter);
+}
+
+#post-date {
+  color: var(--color-lighter);
+}
+
+#post-title a {
+  display: inline-block;
+  color: var(--color-text);
+  font-weight: normal;
+  transition: all 0.5s ease;
+}
+#post-title a:hover {
+  transform: scale(1.05);
+}
+#post-title a:active {
+  transform: scale(0.95);
+}
+
+#post-desc {
+  color: var(--color-lighter);
+}
+
+.post-foot #post-tags {
+  width: 100%;
+  margin: 20px 0;
+}
+.post-foot #post-tags a:hover {
+  text-decoration: none;
+}
+#post-tags a {
+  color: var(--color-light);
+  margin: 0 5px;
+}
+#post-tags a:hover {
+  font-weight: bold;
+}
+#post-tags::before {
+  content: "";
+}
+
+/* components/Posts.jsx  */
+.posts-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.post-cards {
+  width: 650px;
+  height: auto;
+  min-height: 840px;
+}
+@media screen and (max-width: 400px) {
+  .post-cards {
+    width: 350px;
+    height: auto;
+    min-height: 920px;
+  }
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  max-width: 680px;
+}
+.pagination button,
+.filter-year button {
+  background-color: var(--color-bg);
+  border: none;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.5s ease;
+  color: var(--color-text);
+}
+
+.pagination button:hover,
+.filter-year button:hover {
+  background-color: var(--color-first);
+}
+.pagination button:active,
+.filter-year button:active {
+  background-color: var(--color-second);
+  transform: scale(0.9);
+}
+.pagination button:disabled,
+.filter-year button:disabled {
+  color: var(--color-lighter);
+}
+.pagination button:disabled:hover,
+.filter-year button:disabled:hover {
+  background-color: var(--color-bg);
+  cursor: initial;
+}
+
+@media screen and (max-width: 400px) {
+  .pagination {
+    max-width: 400px;
+  }
+}
+
+.filter-year .active {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+#post-counter {
+  color: var(--color-light);
+}

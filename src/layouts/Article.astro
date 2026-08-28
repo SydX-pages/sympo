@@ -1,0 +1,260 @@
+---
+import TagBar from "../components/TagBar.astro";
+import Base from "./Base.astro";
+const { desc, tags, date, pageTitle, Content, headings } = Astro.props;
+---
+
+<Base pageTitle={pageTitle}>
+  <div class="post-wrapper">
+    <div class="post-inner-wrapper">
+      <article class="markdown-body">
+        {desc && <div class="desc-card">{desc}</div>}
+        <Content />
+        <div class="post-foot">
+          <TagBar tags={tags} />
+          <span class="post-time">写于 {date.toLocaleString("zh")}</span>
+        </div>
+      </article>
+      <div class="headings-wrapper">
+        <div class="post-headings">
+          <ul>
+            {
+              headings.map((heading: any) => (
+                <li class={`heading-${heading.depth}`}>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="post-nav-btn"></div>
+  <div class="to-top-btn">↑</div>
+
+  <style>
+    .post-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .post-inner-wrapper {
+      max-width: 100%;
+      display: flex;
+    }
+    .post-headings {
+      min-width: 300px;
+      position: sticky;
+      top: 100px;
+      border-top: none;
+      border-left: 1px solid var(--color-lighter);
+    }
+    .post-headings ul {
+      list-style-type: none;
+      padding-left: 20px;
+    }
+    .post-headings li {
+      margin: 10px 0;
+      color: var(--color-light);
+    }
+    .post-headings a {
+      color: var(--color-light);
+    }
+    .heading-1 {
+      font-size: 20px;
+    }
+    .heading-1::before {
+      content: "#";
+    }
+
+    .heading-2 {
+      font-size: 18px;
+
+      text-indent: 20px;
+    }
+    .heading-3 {
+      text-indent: 40px;
+    }
+    .post-headings a {
+      transition: all 0.3s ease;
+    }
+    .post-headings .active a {
+      font-size: 24px;
+    }
+
+    .post-headings .active a,
+    .post-headings a:hover {
+      font-weight: bold;
+    }
+    .post-nav-btn,
+    .to-top-btn {
+      display: none;
+    }
+    .post-foot {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      bottom: 0;
+      align-items: flex-end;
+      width: 90%;
+    }
+    .post-time {
+      color: var(--color-lighter);
+    }
+
+    .desc-card {
+      height: auto;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: left;
+      opacity: 0.5;
+      width: 100%;
+      margin: 20px 0;
+    }
+
+    @media screen and (max-width: 450px) {
+      /* 小屏目录收起*/
+      .headings-wrapper {
+        transform: translateY(100%);
+        opacity: 0;
+        position: fixed;
+        height: 100%;
+        overflow: scroll;
+        bottom: 0;
+        width: 100%;
+        background-color: var(--color-bg);
+        opacity: 0.9;
+        transition: all 0.5s ease;
+      }
+      .post-headings {
+        border-left: none;
+      }
+      .headings-wrapper.spread {
+        transform: translateY(0);
+        opacity: 0.9;
+      }
+      .post-nav-btn,
+      .to-top-btn {
+        font-family: "NerdSymbols";
+        font-size: 32px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        bottom: 5%;
+        right: 5%;
+        z-index: 10;
+        width: 30px;
+        height: 30px;
+        padding: 10px;
+        border-radius: 6px;
+        background-color: var(--color-bg);
+        border: 2px solid var(--color-light);
+        opacity: 0.8;
+        cursor: pointer;
+        transition: all 0.1s ease;
+      }
+      .to-top-btn {
+        bottom: 15%;
+      }
+      .post-nav-btn:active,
+      .to-top-btn:active {
+        transform: scale(0.9);
+      }
+    }
+
+    /*github-md-css*/
+    .markdown-body {
+      padding-bottom: 100px !important;
+      position: relative;
+      background-color: var(--color-bg);
+      box-sizing: border-box;
+      min-width: 200px;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 45px;
+    }
+    @media screen and (max-width: 450px) {
+      .markdown-body {
+        padding-bottom: 100px !important;
+        padding: 15px;
+        width: 100%;
+      }
+    }
+  </style>
+  <script>
+    // 代码块Copy按钮
+    const blocks = document.querySelectorAll(".astro-code");
+
+    blocks.forEach((block) => {
+      const btn = document.createElement("button");
+      btn.className = "copy-btn";
+      btn.textContent = "Copy";
+
+      btn.addEventListener("click", async () => {
+        const code = block.querySelector("code");
+        await navigator.clipboard.writeText(code?.innerText);
+        btn.textContent = "Copied!";
+
+        setTimeout(() => {
+          btn.textContent = "Copy";
+        }, 1000);
+      });
+
+      block.appendChild(btn);
+    });
+
+    // 滚动阅读位置
+    const headings = document.querySelectorAll(
+      ".markdown-body h1, .markdown-body h2, .markdown-body h3",
+    );
+    const anchors = document.querySelectorAll(".post-headings li");
+
+    headings.forEach((heading, i) => {
+      const rect = heading.getBoundingClientRect();
+
+      if (rect.top < 0) {
+        anchors[i].classList.add("active");
+        headings.forEach((_, j) => {
+          if (i !== j) {
+            anchors[j].classList.remove("active");
+          }
+        });
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      let curHeading = 0;
+
+      headings.forEach((heading, i) => {
+        const rect = heading.getBoundingClientRect();
+
+        if (rect.top < 0) {
+          curHeading = i;
+        }
+      });
+      anchors[curHeading].classList.add("active");
+      headings.forEach((_, j) => {
+        if (curHeading !== j) {
+          anchors[j].classList.remove("active");
+        }
+      });
+    });
+
+    //小屏目录收起
+    const postBtn = document.querySelector(".post-nav-btn");
+    const headingsWrapper = document.querySelector(".headings-wrapper");
+
+    postBtn?.addEventListener("click", () => {
+      headingsWrapper?.classList.toggle("spread");
+    });
+
+    //回到顶部
+    const topBtn = document.querySelector(".to-top-btn");
+    topBtn?.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      headingsWrapper?.classList.remove("spread");
+    });
+  </script>
+</Base>
