@@ -50,6 +50,9 @@ img {
 #tags-cards::before {
   content: "";
 }
+#category-cards::before {
+  content: "󱈎";
+}
 #more-posts {
   margin-top: 0;
   margin-left: 10px;

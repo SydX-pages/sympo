@@ -32,22 +32,29 @@
   color: var(--color-lighter);
 }
 
-.post-foot #post-tags {
+.post-foot #post-tags,
+.post-foot #post-category {
   width: 100%;
-  margin: 20px 0;
+  margin: 5px 0;
 }
-.post-foot #post-tags a:hover {
+.post-foot #post-tags a:hover,
+.post-foot #post-category a:hover {
   text-decoration: none;
 }
-#post-tags a {
+#post-tags a,
+#post-category a {
   color: var(--color-light);
   margin: 0 5px;
 }
-#post-tags a:hover {
+#post-tags a:hover,
+#post-category a:hover {
   font-weight: bold;
 }
 #post-tags::before {
   content: "";
+}
+#post-category::before {
+  content: "󱈎";
 }
 
 /* components/Posts.jsx  */

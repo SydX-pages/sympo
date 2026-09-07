@@ -13,7 +13,8 @@ const { post } = Astro.props;
     </h3>
     <p id="post-desc">—— {post.data.description}</p>
     <div id="post-info-bar">
-      <TagBar tags={post.data.tags.slice(0, 3)} />
+      <TagBar tags={post.data.tags.slice(0, 3)} barId="post-tags" />
+      <TagBar tags={post.data.category} barId="post-category" />
     </div>
   </div>
 </div>

@@ -1,0 +1,18 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+const allPosts = await getCollection("blog");
+const categories = [
+  ...new Set(allPosts.map((post: any) => post.data.category).flat()),
+];
+---
+
+<Base pageTitle="分类">
+  <div>
+    {
+      categories.map((category) => (
+        <a href={`/category/${category}`}>{category}</a>
+      ))
+    }
+  </div>
+</Base>

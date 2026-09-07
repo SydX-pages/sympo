@@ -1,8 +1,14 @@
 ---
 import "../styles/posts.css";
-const { tags } = Astro.props;
+const { tags, barId } = Astro.props;
 ---
 
-<span id="post-tags">
-  {tags.map((tag: any) => <a href={`/tags/${tag}`}>{tag}</a>)}
+<span id={barId}>
+  {
+    Array.isArray(tags) ? (
+      tags.map((tag: any) => <a href={`/tags/${tag}`}>{tag}</a>)
+    ) : (
+      <a href={`/category/${tags}`}>{tags}</a>
+    )
+  }
 </span>

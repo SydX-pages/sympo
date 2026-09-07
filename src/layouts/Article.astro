@@ -1,7 +1,8 @@
 ---
 import TagBar from "../components/TagBar.astro";
 import Base from "./Base.astro";
-const { desc, tags, date, pageTitle, Content, headings } = Astro.props;
+const { desc, tags, category, date, pageTitle, Content, headings } =
+  Astro.props;
 ---
 
 <Base pageTitle={pageTitle}>
@@ -11,7 +12,8 @@ const { desc, tags, date, pageTitle, Content, headings } = Astro.props;
         {desc && <div class="desc-card">{desc}</div>}
         <Content />
         <div class="post-foot">
-          <TagBar tags={tags} />
+          <TagBar tags={tags} barId="post-tags" />
+          <TagBar tags={category} barId="post-category" />
           <span class="post-time">写于 {date.toLocaleString("zh")}</span>
         </div>
       </article>
