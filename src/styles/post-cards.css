@@ -51,7 +51,7 @@ img {
   content: "";
 }
 #category-cards::before {
-  content: "󱈎";
+  content: "";
 }
 #more-posts {
   margin-top: 0;

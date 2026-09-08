@@ -54,7 +54,7 @@
   content: "";
 }
 #post-category::before {
-  content: "󱈎";
+  content: "";
 }
 
 /* components/Posts.jsx  */

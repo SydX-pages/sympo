@@ -8,11 +8,36 @@ const categories = [
 ---
 
 <Base pageTitle="分类">
-  <div>
+  <div class="category-main">
     {
       categories.map((category) => (
         <a href={`/category/${category}`}>{category}</a>
       ))
     }
   </div>
+
+  <style>
+    .category-main {
+      min-height: 80vh;
+      margin-bottom: 20vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .category-main a {
+      color: var(--color-text);
+      margin: 10px;
+      transition: all 0.3s ease;
+    }
+    .category-main a:hover {
+      transform: scale(1.2);
+    }
+    .category-main a:active {
+      transform: scale(1);
+    }
+    .category-main a::before {
+      content: "";
+    }
+  </style>
 </Base>
