@@ -1,5 +1,5 @@
 {
-	"name": "blog-demo",
+	"name": "sympo",
 	"type": "module",
 	"version": "1.0.0",
 	"engines": {
@@ -14,12 +14,24 @@
 	"dependencies": {
 		"@astrojs/preact": "^6.0.4",
 		"astro": "^7.2.6",
-		"preact": "^10.29.8"
+		"preact": "^10.29.8",
+		"yaml": "^2.9.0"
 	},
 	"allowScripts": {
 		"esbuild": true
 	},
 	"devDependencies": {
 		"prettier-plugin-astro": "^0.14.1"
-	}
+	},
+	"bin": {
+		"sympo": "./bin/sympo.js"
+	},
+	"files": [
+		"bin/",
+		"src/",
+		"public",
+		"_config.yaml",
+		"astro.config.mjs",
+		"tsconfig.json"
+	]
 }

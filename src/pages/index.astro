@@ -6,15 +6,22 @@ import "../styles/post-cards.css";
 import PostCards from "../components/PostCards.astro";
 
 const allPosts = (await getCollection("blog")).sort(
-  (a, b) => b.data.date.getFullYear() - a.data.date.getFullYear(),
+  (a: any, b: any) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
+
+import YAML from "yaml";
+import fs from "node:fs";
+
+const configText = fs.readFileSync("./_config.yaml", "utf8");
+const config = YAML.parse(configText);
+const webTitle = config.title;
 ---
 
-<Base pageTitle="首页">
+<Base pageTitle="首页" webTitle={webTitle}>
   <div class="home-main">
     <div class="intro-card">
       <div class="intro-container">
-        <h1>BlueBits</h1>
+        <h1>{webTitle}</h1>
         <img src="/avatar.png" alt="avator" />
         <p id="greeting">
           欢迎！这里是sydx，学生、业余开发者，的个人空间。我会在此分享我的学习与折腾，记录有趣的事情。

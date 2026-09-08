@@ -1,0 +1,5 @@
+---
+server: 192.168.100.101
+username: sydx
+remote: /var/www/html
+title: Sympo

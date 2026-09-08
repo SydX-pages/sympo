@@ -1,9 +1,5 @@
 /*基础设置*/
 @font-face {
-  font-family: "NerdSymbols";
-  src: url("/SymbolsNerdFontMono-Regular.ttf");
-}
-@font-face {
   font-family: "JetBriansMono";
   src: url("/JetBrainsMonoNLNerdFont-Regular.ttf");
 }
@@ -33,7 +29,7 @@ html.dark {
 }
 *::before,
 *::after {
-  font-family: "NerdSymbols";
+  font-family: "JetBriansMono";
   letter-spacing: 8px;
 }
 body {
