@@ -35,6 +35,26 @@
 
 配置项，目前有用于部署的服务端ip，用户名和路径，以及个人站点的名称。
 
+# 安装与初始化
+
+```sh
+npm install -g @sydx/sympo-cli
+```
+
+安装[sympo-cli](https://github.com/SydX-pages/sympo-cli)
+
+```sh
+sympo init
+```
+
+将当前目录初始化
+
+```sh
+sympo init <target>
+```
+
+将目标目录初始化
+
 # 使用
 
 ## 创建文章
@@ -80,7 +100,7 @@ sympo deploy
 
 将dist/使用scp部署到服务端。服务端配置参见config部分
 
-# config
+# 配置
 
 _config.yaml配置项
 
